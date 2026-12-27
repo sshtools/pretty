@@ -25,7 +25,7 @@ import picocli.CommandLine.Parameters;
 import uk.co.bithatch.nativeimage.annotations.Bundle;
 
 @Command(name = "pretty", mixinStandardHelpOptions = true, description = "A Terminal Emulator", versionProvider = Pretty.Version.class)
-@JaulApp(id = Pretty.TOOLBOX_APP_ID, category = AppCategory.GUI, updaterId = "54", updatesUrl = "https://sshtools-public.s3.eu-west-1.amazonaws.com/pretty/${phase}/updates.xml")
+@JaulApp(id = Pretty.STOCK_TOOLBOX_APP_ID, category = AppCategory.GUI, updaterId = "54", updatesUrl = "https://sshtools-public.s3.eu-west-1.amazonaws.com/pretty/${phase}/updates.xml")
 @Bundle
 public class Pretty extends UpdateableJajaApp<PrettyApp, PrettyAppWindow> {
 
@@ -85,7 +85,8 @@ public class Pretty extends UpdateableJajaApp<PrettyApp, PrettyAppWindow> {
 		}
 	}
 
-	public final static String TOOLBOX_APP_ID = "com.sshtools.Pretty";
+	public final static String STOCK_TOOLBOX_APP_ID = "com.sshtools.Pretty";
+	public final static String TOOLBOX_APP_ID = CiMode.toolboxApplicationId();
 
 	public static void main(String[] args) {
 		var bldr = PrettyBuilder.create().withInceptionYear(2023).withApp(PrettyApp.class)

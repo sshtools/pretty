@@ -144,6 +144,10 @@ public abstract class PricliShell implements Closeable {
 					var rightPrompt = this.rightPrompt;
 					this.rightPrompt = null;
 					var line = reader.readLine(getPrompt(), rightPrompt, (MaskingCallback) null, null);
+					if (line.equals("ci") || line.startsWith("ci ")) {
+						new CiShell(this).run(line.substring(2).strip());
+						continue;
+					}
 					if (line.length() > 0)
 						systemRegistry.execute(line);
 					

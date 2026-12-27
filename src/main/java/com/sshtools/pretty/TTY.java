@@ -428,7 +428,11 @@ public class TTY extends StackPane implements Closeable {
 		try {
 			var shell = bldr.request.map(rq -> rq.shell().orElseGet(this::shellForTty)).orElseGet(this::shellForTty);
 			var scripts = bldr.request.map(rq -> rq.script()).orElseGet(Collections::emptyList);
-			startShell(shell, scripts);
+			if (CiMode.enabled() && scripts.isEmpty() && bldr.request.flatMap(r -> r.shell()).isEmpty()) {
+				runProtocol(new PricliProtocol(ttyContext, null));
+			} else {
+				startShell(shell, scripts);
+			}
 		} catch (Exception e) {
 			/* Not a known shell, so just treat as a custom command */
 			/* Used to prompt for some connection parameters */

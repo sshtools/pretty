@@ -40,7 +40,7 @@ public final class Configuration {
 	Configuration(Monitor monitor) {
 
 		iniSet = new INISet.Builder("pretty").
-				withApp("pretty").
+				withApp(CiMode.configurationApplicationId()).
 				withMonitor(monitor).
 //				withDefault(Configuration.class, "Configuration.ini").
 				withSchema(Configuration.class, "Configuration.schema.ini").build();

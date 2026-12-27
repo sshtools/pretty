@@ -71,6 +71,32 @@ ssh://joe.b@nas.mydomain.com → cd /srv/myfiles
 ssh://joe.b@nas.mydomain.com → put /home/joe/ForUploading/test-plan-1.txt
 ```
 
+### Optional macOS Command Intelligence preview
+
+Pretty includes an optional **macOS-only** Command Intelligence (`ci`) preview in Pricli. It assesses commands with the `api.jadaptive.ai` service; assessed commands are sent to the API but are **never executed by Pretty**. Enter it by opening Pricli with `Alt+/` and typing `ci`. Type `:exit` to return to ordinary Pricli.
+
+An active Command Intelligence API subscription is required. An assessment sends the command text, operating system name, shell context (`zsh`), current working directory and generated session identifier. The private device key stays in macOS Keychain; a proof and access token are sent instead. If the service requests an inspection, Pretty may ask you to explicitly provide additional working-directory, local script, alias, function or executable-path material; file contents are sent only after you confirm. Registration uses `ci register` and requires browser approval. Use `ci usage` to view quota usage, `ci revoke` to remove this device's registration and `ci status` to show local registration state. A command assessment approval, when requested, is obtained in the browser and still does not run the command.
+
+Prerequisites are macOS, internet access, browser and Keychain access, plus Java 25 and Maven for a source build. The SDK is not yet available from Maven Central, so build this exact revision first:
+
+```sh
+git clone https://github.com/jadaptive-ltd/jadaptive-command-intelligence-sdk.git
+cd jadaptive-command-intelligence-sdk
+git checkout e2aa58fd1a5d24f0ccd53a3859758535828daa60
+mvn clean install
+```
+
+If the existing Pretty dependency `com.sshtools:pty4j21:0.22.3-SNAPSHOT` is missing, use this tested fallback build:
+
+```sh
+git clone https://github.com/sshtools/pty4j21.git
+cd pty4j21
+git checkout f033c714aea7b75d6c5e6b7f995e78f14c17ce2a
+mvn -DskipTests install
+```
+
+Then return to the Pretty checkout and build it with `mvn clean install`. The preview is not available on unsupported platforms.
+
 ## Known Issues
 
 There are a number ...

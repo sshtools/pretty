@@ -56,6 +56,7 @@ open module com.sshtools.pretty {
 	requires org.scenicview.scenicview;
 	requires java.scripting;
 	requires java.keyring;
+	requires com.jadaptive.commandintelligence.sdk;
 	requires com.gluonhq.emoji;
 	requires com.gluonhq.emoji.offline;
 	requires transitive com.sshtools.jajafx.updateable;

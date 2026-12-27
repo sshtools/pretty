@@ -74,8 +74,8 @@ public class PrettyApp extends UpdateableJajaFXApp<Pretty, PrettyAppWindow> impl
 	private static final ThreadLocal<Optional<TTYRequest>> openingRequest = new ThreadLocal<>();
 
 	public PrettyApp() {
-		super(PrettyApp.class.getResource("icon.png"), 
-		      RESOURCES.getString("title"), 
+		super(PrettyApp.class.getResource("icon.png"),
+		      CiMode.applicationName(),
 		      (Pretty) Pretty.getInstance(), ((Pretty) Pretty.getInstance()).getAppPreferences());
 		Pretty.getInstance().init(this);
 		uiToolkit = new JavaFXUIToolkit();

@@ -13,6 +13,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.sshtools.pretty.Actions.On;
+import com.sshtools.pretty.CiMode;
 import com.sshtools.pretty.Shells;
 import com.sshtools.pretty.TTY;
 import com.sshtools.pretty.TTYContext;
@@ -79,6 +80,10 @@ public class PricliProtocol implements TerminalProtocol, ResizeListener {
 				TTY.setOnInterrupt(thread::interrupt);
 				try {
 					if(cmd == null) {
+						shell.cwd(tty.ttyContext().getContainer().getDefaultWorkingDirectory());
+						if (CiMode.enabled()) {
+							new CiShell(shell).run("");
+						}
 						shell.readCommands();
 						break;
 					}

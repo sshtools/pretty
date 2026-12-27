@@ -9,7 +9,7 @@ import com.sshtools.jini.config.INISet.Scope;
 
 public final class PrettyRemoteProtocol {
 
-	public static final String SOCKET_FILE_NAME = "pretty.sock";
+	public static final String SOCKET_FILE_NAME = CiMode.enabled() ? "pretty-ci.sock" : "pretty.sock";
 
 	private PrettyRemoteProtocol() {
 	}
